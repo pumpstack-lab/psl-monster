@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>PSL Monster - 詳細</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="phone-screen">
+    <div class="detail-header">
+      <a class="back-link" href="index.html">← 一覧に戻る</a>
+      <div class="name" id="biz-name"></div>
+      <div class="meta" id="biz-meta"></div>
+      <div class="hpbar-wrap"><div class="hpbar" id="hpbar"></div></div>
+    </div>
+    <div class="stage" id="stage">
+      <img class="bg" id="stage-bg" src="" alt="">
+      <div class="ambient-pulse"></div>
+      <div class="monster-sprite" id="monster-sprite">
+        <img id="monster-img" src="" alt="">
+      </div>
+    </div>
+    <div class="taglist" id="taglist"></div>
+    <div class="bottombar">
+      <button class="btn secondary" id="btn-issue">課題を見る</button>
+      <button class="btn primary" id="btn-detail">詳細を見る</button>
+    </div>
+    <div class="detail-panel" id="detail-panel"></div>
+  </div>
+
+  <script type="module">
+    import { loadBusinessData } from './js/data-loader.js';
+    import { getStageInfo } from './js/stage-logic.js';
+    import { findBusinessById, buildDetailPanelHtml } from './js/render-detail.js';
+
+    const STAGE_OCCUPANCY_TO_WIDTH_PERCENT = (occupancy) => occupancy; // stage内の幅%として直接使う
+
+    async function init() {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id');
+      const data = await loadBusinessData();
+      const business = findBusinessById(data.businesses, id);
+
+      if (!business) {
+        document.querySelector('.phone-screen').textContent = `事業が見つかりません: ${id}`;
+        return;
+      }
+
+      const stageInfo = getStageInfo(business.stage);
+
+      document.getElementById('biz-name').textContent = `${business.statusEmoji} ${business.name}`;
+      document.getElementById('biz-meta').textContent = `${stageInfo.label}フェーズ`;
+      document.getElementById('hpbar').style.width = `${stageInfo.occupancy}%`;
+
+      document.getElementById('stage-bg').src = `assets/bg/${business.genre}.png`;
+      document.getElementById('monster-img').src = `assets/eggs/${business.genre}.png`;
+      document.getElementById('monster-sprite').style.width = `${STAGE_OCCUPANCY_TO_WIDTH_PERCENT(stageInfo.occupancy)}%`;
+
+      document.getElementById('taglist').innerHTML = `
+        <div class="tag">${business.statusEmoji} ${business.statusLabel}</div>
+        <div class="tag">次: ${business.nextAction}</div>
+      `;
+
+      const panel = document.getElementById('detail-panel');
+      panel.innerHTML = buildDetailPanelHtml(business);
+
+      document.getElementById('btn-issue').addEventListener('click', () => {
+        panel.classList.toggle('open');
+      });
+      document.getElementById('btn-detail').addEventListener('click', () => {
+        panel.classList.toggle('open');
+      });
+    }
+
+    init().catch((err) => {
+      document.querySelector('.phone-screen').textContent = `読み込みエラー: ${err.message}`;
+    });
+  </script>
+</body>
+</html>
