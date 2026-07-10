@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>PSL Monster</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <div class="app-header">
+    <h1>PSL Monster</h1>
+    <div class="updated-at" id="updated-at"></div>
+  </div>
+  <div class="business-grid" id="business-grid"></div>
+
+  <script type="module">
+    import { loadBusinessData } from './js/data-loader.js';
+    import { renderBusinessList } from './js/render-list.js';
+
+    async function init() {
+      const data = await loadBusinessData();
+      document.getElementById('updated-at').textContent = `最終更新: ${data.updatedAt}`;
+      renderBusinessList(document.getElementById('business-grid'), data.businesses);
+    }
+
+    init().catch((err) => {
+      document.getElementById('business-grid').textContent = `読み込みエラー: ${err.message}`;
+    });
+  </script>
+</body>
+</html>
