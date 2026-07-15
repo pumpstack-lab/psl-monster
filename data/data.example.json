@@ -1,0 +1,85 @@
+{
+  "updatedAt": "2026-07-10",
+  "businesses": [
+    {
+      "id": "sample-ai-core",
+      "name": "サンプル事業A(AI基盤系)",
+      "genre": "ai_core",
+      "stage": "juvenile",
+      "statusEmoji": "🟢",
+      "statusLabel": "本番稼働中のサンプル",
+      "nextAction": "次のアクションのサンプルテキスト",
+      "planPath": null
+    },
+    {
+      "id": "sample-welfare",
+      "name": "サンプル事業B(福祉系)",
+      "genre": "welfare",
+      "stage": "egg",
+      "statusEmoji": "🆕",
+      "statusLabel": "着想段階のサンプル",
+      "nextAction": "設計を進める",
+      "planPath": null
+    },
+    {
+      "id": "sample-food",
+      "name": "サンプル事業C(飲食系)",
+      "genre": "food",
+      "stage": "growth",
+      "statusEmoji": "🟢",
+      "statusLabel": "成長期のサンプル",
+      "nextAction": "配布を開始する",
+      "planPath": null
+    },
+    {
+      "id": "sample-fortune",
+      "name": "サンプル事業D(鑑定占術系)",
+      "genre": "fortune",
+      "stage": "egg",
+      "statusEmoji": "⚪",
+      "statusLabel": "ステイ中のサンプル",
+      "nextAction": "統合予定",
+      "planPath": null
+    },
+    {
+      "id": "sample-sports",
+      "name": "サンプル事業E(スポーツ系)",
+      "genre": "sports",
+      "stage": "juvenile",
+      "statusEmoji": "🔵",
+      "statusLabel": "PoC完成のサンプル",
+      "nextAction": "テストを実施",
+      "planPath": null
+    },
+    {
+      "id": "sample-agri",
+      "name": "サンプル事業F(農業系)",
+      "genre": "agri",
+      "stage": "egg",
+      "statusEmoji": "🔵",
+      "statusLabel": "モック完成のサンプル",
+      "nextAction": "本番化判断待ち",
+      "planPath": null
+    },
+    {
+      "id": "sample-comms",
+      "name": "サンプル事業G(営業通信系)",
+      "genre": "comms",
+      "stage": "egg",
+      "statusEmoji": "🆕",
+      "statusLabel": "リード獲得中のサンプル",
+      "nextAction": "反応待ち",
+      "planPath": null
+    },
+    {
+      "id": "sample-media",
+      "name": "サンプル事業H(メディア系)",
+      "genre": "media",
+      "stage": "juvenile",
+      "statusEmoji": "🟢",
+      "statusLabel": "運用継続中のサンプル",
+      "nextAction": "条件充足を待つ",
+      "planPath": null
+    }
+  ]
+}
